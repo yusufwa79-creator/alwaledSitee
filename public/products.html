@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأقمشة والأسعار بالمتر | الوليد تكستايل</title>
+<meta name="description" content="تشكيلة أقمشة التنجيد عند الوليد تكستايل: مخمل، شمواه، كتان، جاكار، قطن وجلد صناعي — سعر المتر والعرض والمتاح، واطلب بالمتر أونلاين.">
+<meta name="theme-color" content="#061530">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo-mark.png" alt="الوليد تكستايل">
+      <span class="brand-text">
+        <strong data-cfg="store_name">الوليد تكستايل</strong>
+        <span data-cfg="store_name_en">ALWALIED TEXTILE</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن المعرض</a>
+      <a href="products.html">الأقمشة</a>
+      <a href="calculator.html">الحاسبة</a>
+      <a href="projects.html">المشاريع</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm cart-btn" data-open-cart type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.6 9.5H7.2z"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2.5"/></svg>
+        <span>السلة</span>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+      <a class="btn btn-gold btn-sm" data-wa="السلام عليكم، عايز أستفسر عن أقمشة التنجيد">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.4-.3-4.6-2.4-1.6-1.5-2.4-3.4-2.4-4.4 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.5.2.5.4.5.6 0 .1 0 .5-.2 1Z"/></svg>
+        واتساب
+      </a>
+      <button class="nav-toggle" type="button" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> / الأقمشة</div>
+    <h1>أقمشة التنجيد والأسعار بالمتر</h1>
+    <p>اختار النوع واللون، حدد عدد الأمتار، والسعر يتحسب لك على طول — وابعت طلبك على واتساب.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters">
+      <div class="chips" id="chips"></div>
+      <div class="filters-tools">
+        <label class="field-inline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="ابحث باسم القماش أو الكود...">
+        </label>
+        <label class="field-inline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <select id="sort">
+            <option value="new">الأحدث</option>
+            <option value="cheap">الأرخص للمتر</option>
+            <option value="high">الأغلى للمتر</option>
+            <option value="name">الاسم (أ - ي)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid grid-4" id="grid">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+
+    <p class="hint center mt-3">
+      الأسعار المعروضة هي سعر <strong class="gold">المتر الواحد</strong> بالجنيه المصري، والعرض بالسنتيمتر.
+      لو محتاج كمية كبيرة أو مقاس معيّن، كلّمنا وهنسعّرلك طلبك.
+    </p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">الأكثر طلباً</span>
+      <h2 class="section-title">أقمشة العملاء بيطلبوها أكتر</h2>
+      <p class="section-sub">الترتيب بيتحدّث تلقائياً على حسب أكتر الأقمشة اللي بيتباع منها بالأمتار.</p>
+    </div>
+    <div class="grid grid-4" id="popular">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>مش لاقي القماش اللي في دماغك؟</h2>
+      <p>ابعتلنا صورة أو وصف القماش اللي عايزه، وإحنا نجبهولك من المعرض أو من الموردين.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" data-wa="السلام عليكم، عايز قماش تنجيد معيّن وعايز أعرف كود وسعر المتر">ابعتلنا صورة القماش</a>
+        <a class="btn btn-outline" data-tel="phone1" href="#">اتصل بالمعرض</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="الوليد تكستايل">
+        <p>معرض متخصص في أقمشة التنجيد والانتريهات والكنب — تشكيلة أقمشة وألوان تناسب كل ذوق، وسعر بالمتر واضح.</p>
+        <div class="footer-socials">
+          <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+          <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+          <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.1 1.6 3.5 3.7 3.7v2.6c-1.3.1-2.5-.3-3.7-1v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.7a2.9 2.9 0 1 0 2 2.8V3H16Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن المعرض</a></li>
+          <li><a href="products.html">الأقمشة</a></li>
+          <li><a href="calculator.html">حاسبة التنجيد</a></li>
+          <li><a href="projects.html">المشاريع</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>أنواع الأقمشة</h4>
+        <ul>
+          <li>مخمل</li><li>شمواه</li><li>كتان</li><li>جاكار</li><li>قطن</li><li>جلد صناعي</li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg><a data-tel="phone1" href="#">01012784036</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg><a data-tel="phone2" href="#">01028462738</a></li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg><a data-wa="السلام عليكم" href="#">واتساب المعرض</a></li>
+          <li data-hide-if-empty="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-cfg="address"></span></li>
+          <li data-hide-if-empty="hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-cfg="hours"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> <span data-cfg="store_name">الوليد تكستايل</span> — جميع الحقوق محفوظة.</span>
+      <span class="gold">#<span data-cfg="hashtag">قماشة تشرفك</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  let all = [];
+  let type = "all";
+  let q = "";
+  let sort = "new";
+
+  const grid = document.getElementById("grid");
+  const chips = document.getElementById("chips");
+
+  const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-2.4-.3-4.6-2.4-1.6-1.5-2.4-3.4-2.4-4.4 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.5.2.5.4.5.6 0 .1 0 .5-.2 1Z"/></svg>';
+  const CART_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.6 9.5H7.2z"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6 5 3H2.5"/></svg>';
+
+  function buildChips() {
+    const types = ["all", ...Array.from(new Set(all.map(p => p.type).filter(Boolean)))];
+    chips.innerHTML = types.map(t =>
+      `<button class="chip ${t === "all" ? "active" : ""}" type="button" data-type="${AL.esc(t)}">${t === "all" ? "كل الأنواع" : AL.esc(t)}</button>`
+    ).join("");
+  }
+
+  function card(p) {
+    const available = Number(p.stock) > 0;
+    return `
+    <article class="fabric-card reveal in">
+      <div class="fabric-media">
+        <img src="${AL.esc(p.img)}" alt="${AL.esc(p.name)}" loading="lazy">
+        ${p.type ? `<span class="badge-type">${AL.esc(p.type)}</span>` : ""}
+        <span class="badge-stock ${available ? "" : "out"}">${available ? "متاح " + p.stock + " م" : "غير متاح"}</span>
+      </div>
+      <div class="fabric-body">
+        <h3>${AL.esc(p.name)}</h3>
+        <div class="fabric-code">كود: ${AL.esc(p.code || "-")}</div>
+        <div class="fabric-desc">${AL.esc(p.desc || "")}</div>
+        <div class="fabric-meta">
+          <span>العرض ${p.width} سم</span>
+          ${p.color ? `<span>اللون: ${AL.esc(p.color)}</span>` : ""}
+          <span>أقل كمية ${p.minMeters} م</span>
+        </div>
+        <div class="fabric-price">
+          <strong>${AL.money(p.price)}</strong><span>/ متر</span>
+        </div>
+        <div class="meters-row">
+          <div class="meters-field">
+            <button type="button" data-step="-1" data-id="${p.id}">−</button>
+            <input type="number" min="${p.minMeters || 1}" step="0.5" value="${p.minMeters || 1}"
+                   data-meters="${p.id}" aria-label="عدد الأمتار">
+            <button type="button" data-step="1" data-id="${p.id}">+</button>
+          </div>
+        </div>
+        <div class="line-total" data-line="${p.id}">الإجمالي: ${AL.money(p.price * (p.minMeters || 1))}</div>
+        <div class="fabric-actions">
+          <button class="btn btn-gold btn-sm" type="button" data-add="${p.id}">${CART_ICON} ضيف للسلة</button>
+          <a class="btn btn-outline btn-sm" href="#" data-wa-product="${p.id}" target="_blank" rel="noopener">${WA_ICON}</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    let list = all.slice();
+    if (type !== "all") list = list.filter(p => p.type === type);
+    if (q) {
+      const s = q.toLowerCase();
+      list = list.filter(p =>
+        String(p.name || "").toLowerCase().includes(s) ||
+        String(p.code || "").toLowerCase().includes(s) ||
+        String(p.type || "").toLowerCase().includes(s) ||
+        String(p.color || "").toLowerCase().includes(s));
+    }
+    if (sort === "cheap") list.sort((a, b) => a.price - b.price);
+    else if (sort === "high") list.sort((a, b) => b.price - a.price);
+    else if (sort === "name") list.sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="cart-empty">مفيش نتائج مطابقة. جرّب نوع تاني أو كلمة بحث مختلفة.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(card).join("");
+
+    list.forEach(p => {
+      const link = grid.querySelector(`[data-wa-product="${p.id}"]`);
+      if (link) {
+        link.href = AL.waLink(
+          `السلام عليكم، عايز أستفسر عن القماش: ${p.name} (كود ${p.code || "-"}) — سعر المتر ${p.price} ج.م`
+        );
+      }
+    });
+  }
+
+  function metersOf(id) {
+    const inp = grid.querySelector(`[data-meters="${id}"]`);
+    return Number(inp && inp.value) || 1;
+  }
+
+  function refreshLine(id) {
+    const p = all.find(x => Number(x.id) === Number(id));
+    const el = grid.querySelector(`[data-line="${id}"]`);
+    if (p && el) el.textContent = "الإجمالي: " + AL.money(p.price * metersOf(id));
+  }
+
+  grid.addEventListener("click", e => {
+    const stepBtn = e.target.closest("[data-step]");
+    if (stepBtn) {
+      const id = stepBtn.dataset.id;
+      const inp = grid.querySelector(`[data-meters="${id}"]`);
+      if (!inp) return;
+      const p = all.find(x => Number(x.id) === Number(id)) || {};
+      const min = Number(p.minMeters) || 1;
+      let v = (Number(inp.value) || min) + Number(stepBtn.dataset.step);
+      if (v < min) v = min;
+      inp.value = Math.round(v * 100) / 100;
+      refreshLine(id);
+      return;
+    }
+
+    const addBtn = e.target.closest("[data-add]");
+    if (addBtn) {
+      const id = addBtn.dataset.add;
+      AL.cart.add(id, metersOf(id));
+      const p = all.find(x => Number(x.id) === Number(id)) || {};
+      AL.toast(`تمت إضافة ${p.name || "القماش"} (${metersOf(id)} متر) للسلة`);
+    }
+  });
+
+  grid.addEventListener("input", e => {
+    const inp = e.target.closest("[data-meters]");
+    if (inp) refreshLine(inp.dataset.meters);
+  });
+
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("[data-type]");
+    if (!b) return;
+    type = b.dataset.type;
+    chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+    render();
+  });
+
+  document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim(); render(); });
+  document.getElementById("sort").addEventListener("change", e => { sort = e.target.value; render(); });
+
+  /* الأكثر طلباً (بيانات حقيقية من الطلبات) */
+  async function loadPopular() {
+    const box = document.getElementById("popular");
+    if (!box) return;
+    try {
+      const r = await fetch("/api/popular?limit=4");
+      const rows = await r.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        box.innerHTML = '<div class="cart-empty">لسه مفيش طلبات كفاية لعرض الأكثر طلباً. كن أول واحد يطلب!</div>';
+        return;
+      }
+      box.innerHTML = rows.map(p => {
+        const full = AL.products.find(x => Number(x.id) === Number(p.id)) || {};
+        const img = full.img ? AL.esc(full.img) : "";
+        return `
+        <article class="fabric-card reveal in">
+          <div class="fabric-media">
+            ${img ? `<img src="${img}" alt="${AL.esc(p.name)}" loading="lazy">` : ""}
+            ${p.type ? `<span class="badge-type">${AL.esc(p.type)}</span>` : ""}
+            <span class="badge-stock">الأكثر طلباً</span>
+          </div>
+          <div class="fabric-body">
+            <h3>${AL.esc(p.name)}</h3>
+            <div class="fabric-code">كود: ${AL.esc(p.code || "-")}</div>
+            <div class="fabric-meta">
+              <span>بيتباع ${Math.round((Number(p.sold_meters) || 0) * 100) / 100} م</span>
+              ${full.width ? `<span>العرض ${full.width} سم</span>` : ""}
+            </div>
+            <div class="fabric-price"><strong>${AL.money(p.price)}</strong><span>/ متر</span></div>
+            <div class="fabric-actions">
+              <a class="btn btn-gold btn-sm" href="products.html">اطلب بالمتر</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    } catch {
+      box.innerHTML = '<div class="cart-empty">تعذّر تحميل الأكثر طلباً حالياً.</div>';
+    }
+  }
+
+  AL.pageReady = function () {
+    all = AL.products.slice();
+    buildChips();
+    render();
+    loadPopular();
+  };
+})();
+</script>
+</body>
+</html>

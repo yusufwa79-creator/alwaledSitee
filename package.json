@@ -1,0 +1,21 @@
+{
+  "name": "alwalied-textile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "الوليد تكستايل — معرض أقمشة تنجيد (Express + SQLite مدمج)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

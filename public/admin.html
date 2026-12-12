@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة التحكم | الوليد تكستايل</title>
+<meta name="robots" content="noindex" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- ===================== شاشة الدخول ===================== -->
+<div class="login-screen" id="loginScreen" hidden>
+  <div class="login-box">
+    <img class="login-logo" src="assets/logo.jpg" alt="الوليد تكستايل" />
+    <h1>لوحة التحكم</h1>
+    <p class="login-sub">سجّل دخولك لمتابعة معرض الوليد تكستايل</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" value="admin@alwalied.com" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPass">كلمة المرور</label>
+        <input type="password" id="loginPass" placeholder="••••••" autocomplete="current-password" required />
+      </div>
+      <p class="login-error" id="loginError" hidden></p>
+      <button type="submit" class="btn btn-gold login-btn" id="loginBtn">دخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== اللوحة ===================== -->
+<main id="admin" hidden>
+  <header class="admin-header">
+    <div class="wrap admin-bar">
+      <a href="index.html" class="brand">
+        <img class="brand-logo" src="assets/logo-mark.png" alt="الوليد تكستايل" />
+        <span class="brand-text">
+          <b>الوليد تكستايل</b>
+          <small>لوحة التحكم</small>
+        </span>
+      </a>
+      <div class="bar-actions">
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost">عرض الموقع</a>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap admin-main">
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="products">المنتجات</button>
+      <button type="button" class="tab" data-tab="orders">الطلبات</button>
+      <button type="button" class="tab" data-tab="coupons">الكوبونات</button>
+      <button type="button" class="tab" data-tab="settings">الإعدادات</button>
+      <button type="button" class="tab" data-tab="account">الحساب</button>
+    </nav>
+
+    <!-- ============ تبويب المنتجات ============ -->
+    <section class="tab-panel active" id="panel-products">
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3 id="prodFormTitle">إضافة قماش جديد</h3>
+          <form id="productForm">
+            <input type="hidden" id="prodId" />
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pCode">كود القماش *</label>
+                <input id="pCode" required placeholder="مثال: MX-100" />
+              </div>
+              <div class="field">
+                <label for="pName">اسم القماش *</label>
+                <input id="pName" required placeholder="مثال: مخمل ملكي" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pType">النوع</label>
+                <select id="pType">
+                  <option value="مخمل">مخمل</option>
+                  <option value="شمواه">شمواه</option>
+                  <option value="كتان">كتان</option>
+                  <option value="جاكار">جاكار</option>
+                  <option value="قطن">قطن</option>
+                  <option value="جلد صناعي">جلد صناعي</option>
+                  <option value="مقاوم للماء">مقاوم للماء</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pColor">اللون</label>
+                <input id="pColor" placeholder="مثال: بيج" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pWidth">العرض (سم)</label>
+                <input id="pWidth" type="number" min="0" step="1" placeholder="140" />
+              </div>
+              <div class="field">
+                <label for="pPrice">سعر المتر (جنيه) *</label>
+                <input id="pPrice" type="number" min="0" step="0.01" required placeholder="250" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="pMin">أقل كمية (متر)</label>
+                <input id="pMin" type="number" min="0" step="0.1" placeholder="5" />
+              </div>
+              <div class="field">
+                <label for="pStock">المتاح بالمتر</label>
+                <input id="pStock" type="number" min="0" step="0.1" placeholder="100" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pDesc">الوصف</label>
+              <textarea id="pDesc" rows="3" placeholder="وصف مختصر للقماش، الاستخدام، الملمس..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="pImg">رابط الصورة</label>
+              <input id="pImg" placeholder="https://..." />
+            </div>
+
+            <div class="field">
+              <label for="pImgFile">أو ارفع صورة القماش من جهازك</label>
+              <input id="pImgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <span class="hint">الصيغ المدعومة: JPG, PNG, WEBP, GIF — حتى 5 ميجا. الصورة بترفع تلقائياً وتتحفظ مع القماش.</span>
+              <div class="img-preview" id="imgPreview" hidden>
+                <img id="imgPreviewImg" alt="معاينة صورة القماش" />
+                <button type="button" class="mini-btn danger" id="imgClearBtn">إزالة الصورة</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold" id="prodSaveBtn">إضافة قماش</button>
+              <button type="button" class="btn btn-ghost" id="prodCancelBtn" hidden>إلغاء</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>الأقمشة المتاحة (<span id="prodCount">0</span>)</h3>
+          </div>
+          <div class="prod-list" id="prodList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ تبويب الطلبات ============ -->
+    <section class="tab-panel" id="panel-orders">
+      <div class="orders-head">
+        <h3>الطلبات المستلمة</h3>
+        <div class="orders-controls">
+          <select id="orderFilter">
+            <option value="">كل الحالات</option>
+            <option value="جديد">جديد</option>
+            <option value="تم التواصل">تم التواصل</option>
+            <option value="تم التجهيز">تم التجهيز</option>
+            <option value="تم التسليم">تم التسليم</option>
+            <option value="ملغي">ملغي</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="ordersRefreshBtn">تحديث</button>
+        </div>
+      </div>
+      <div class="order-list" id="orderList"></div>
+    </section>
+
+    <!-- ============ تبويب الكوبونات ============ -->
+    <section class="tab-panel" id="panel-coupons">
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3 id="couponFormTitle">إضافة كوبون خصم</h3>
+          <form id="couponForm">
+            <input type="hidden" id="couponId" />
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cCode">كود الخصم *</label>
+                <input id="cCode" placeholder="مثال: WALEED10" style="text-transform:uppercase" />
+              </div>
+              <div class="field">
+                <label for="cKind">نوع الخصم</label>
+                <select id="cKind">
+                  <option value="percent">نسبة %</option>
+                  <option value="amount">مبلغ ثابت (ج.م)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cValue">قيمة الخصم *</label>
+                <input id="cValue" type="number" min="0" step="0.01" placeholder="مثال: 10" />
+              </div>
+              <div class="field">
+                <label for="cActive">الحالة</label>
+                <select id="cActive">
+                  <option value="1">فعّال</option>
+                  <option value="0">موقوف</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold" id="couponSaveBtn">إضافة الكوبون</button>
+              <button type="button" class="btn btn-ghost" id="couponCancelBtn" hidden>إلغاء</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>الكوبونات المتاحة (<span id="couponCount">0</span>)</h3>
+          </div>
+          <div class="prod-list" id="couponList"></div>
+        </div>
+      </div>
+
+      <div class="admin-card mt-3">
+        <div class="card-head">
+          <h3>الأكثر طلباً (حسب الأمتار المباعة)</h3>
+        </div>
+        <div class="top-list" id="topList"></div>
+      </div>
+    </section>
+
+    <!-- ============ تبويب الإعدادات ============ -->
+    <section class="tab-panel" id="panel-settings">
+      <div class="admin-card settings-card">
+        <h3>إعدادات الموقع</h3>
+        <form id="settingsForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="sStoreName">اسم المتجر</label>
+              <input id="sStoreName" placeholder="الوليد تكستايل" />
+            </div>
+            <div class="field">
+              <label for="sHashtag">الهاشتاج</label>
+              <input id="sHashtag" placeholder="#الوليد_تكستايل" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sWhatsapp">رقم واتساب (بصيغة دولية بدون +)</label>
+              <input id="sWhatsapp" inputmode="tel" placeholder="201234567890" />
+            </div>
+            <div class="field">
+              <label for="sPhone1">موبايل 1</label>
+              <input id="sPhone1" inputmode="tel" placeholder="01001234567" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sPhone2">موبايل 2</label>
+              <input id="sPhone2" inputmode="tel" placeholder="01001234567" />
+            </div>
+            <div class="field">
+              <label for="sAddress">العنوان</label>
+              <input id="sAddress" placeholder="العنوان بالتفصيل" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sFacebook">فيسبوك</label>
+              <input id="sFacebook" placeholder="https://facebook.com/..." />
+            </div>
+            <div class="field">
+              <label for="sInstagram">انستجرام</label>
+              <input id="sInstagram" placeholder="https://instagram.com/..." />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sTiktok">تيك توك</label>
+              <input id="sTiktok" placeholder="https://tiktok.com/@..." />
+            </div>
+            <div class="field">
+              <label for="sHours">مواعيد العمل</label>
+              <input id="sHours" placeholder="السبت - الخميس: 10 صباحاً - 10 مساءً" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sSlogan">الجملة التعريفية (تحت العنوان في الرئيسية)</label>
+            <input id="sSlogan" placeholder="أقمشة تنجيد بجودة تشرفك وذوق يعيش معاك" />
+          </div>
+
+          <div class="field">
+            <label for="sAbout">نبذة عن المعرض (تظهر في صفحة «عن المعرض»)</label>
+            <textarea id="sAbout" rows="5" placeholder="اكتب نبذة قصيرة عن المعرض..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="sMapQuery">موقع المعرض على الخريطة (اسم المحل أو العنوان اللي يظهر في جوجل ماب)</label>
+            <input id="sMapQuery" placeholder="مثال: الوليد تكستايل أقمشة تنجيد" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold" id="settingsSaveBtn">حفظ الإعدادات</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ تبويب الحساب ============ -->
+    <section class="tab-panel" id="panel-account">
+      <div class="admin-card settings-card">
+        <h3>تغيير كلمة المرور</h3>
+        <form id="passwordForm">
+          <div class="field">
+            <label for="newPass">كلمة المرور الجديدة</label>
+            <input type="password" id="newPass" autocomplete="new-password" placeholder="6 أحرف على الأقل" required />
+          </div>
+          <div class="field">
+            <label for="confirmPass">تأكيد كلمة المرور</label>
+            <input type="password" id="confirmPass" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold" id="passSaveBtn">تغيير كلمة المرور</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- توست -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-ico" aria-hidden="true"></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>
