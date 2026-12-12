@@ -570,6 +570,15 @@ html[dir="rtl"] .cart-drawer{transform:translateX(-105%)}
   .nav a.active::after{display:none}
   .brand img{height:44px}
   .brand-text span{font-size:.58rem;letter-spacing:.2em}
+  /* تبسيط الشريط على الموبايل عشان زرار القائمة يبان */
+  .header-actions{gap:.45rem}
+  .header-actions .btn-gold{display:none}
+  .cart-btn span:not(.cart-count){display:none}
+  .cart-btn{padding:.55rem .75rem}
+  .brand{gap:.55rem;min-width:0}
+  .brand-text{min-width:0}
+  .brand-text strong{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+  .brand-text span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
   .grid-3,.grid-2{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .section{padding:4rem 0}
