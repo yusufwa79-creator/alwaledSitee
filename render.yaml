@@ -1,15 +1,21 @@
 # =========================================================
 #  إعداد نشر الوليد تكستايل على Render (Blueprint)
 #  Render يقرأ الملف ده تلقائياً لما تربط مستودع GitHub.
-#  ملاحظة: الـ disk (التخزين الدائم) يحتاج خطة Starter المدفوعة.
-#  لو عايز تجرّب مجاناً: امسح بلوك الـ disk وخلّي plan: free
-#  (وقتها الطلبات وصور الرفع بتتمسح مع كل إعادة نشر).
+#
+#  الوضع الحالي: خطة مجانية (Free) — بدون كارت دفع.
+#  ملاحظة مهمة: على الخطة المجانية التخزين مؤقّت، يعني
+#  الطلبات وصور الرفع بتتمسح مع كل إعادة نشر — مناسبة للتجربة.
+#
+#  للترقية لتخزين دائم (يحتاج كارت دفع):
+#    1) غيّر plan: free  ->  plan: starter
+#    2) فعّل بلوك الـ disk بالأسفل
+#    3) فعّل متغيّري DATA_DIR و UPLOAD_DIR
 # =========================================================
 services:
   - type: web
     name: alwalied-textile
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /
@@ -26,11 +32,11 @@ services:
         sync: false
       - key: OWNER_WHATSAPP
         value: "201012784036"
-      - key: DATA_DIR
-        value: /var/data
-      - key: UPLOAD_DIR
-        value: /var/data/uploads
-    disk:
-      name: alwalied-data
-      mountPath: /var/data
-      sizeGB: 1
+      # - key: DATA_DIR
+      #   value: /var/data
+      # - key: UPLOAD_DIR
+      #   value: /var/data/uploads
+    # disk:
+    #   name: alwalied-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
